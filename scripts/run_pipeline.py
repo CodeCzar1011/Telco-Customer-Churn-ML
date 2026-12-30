@@ -17,6 +17,7 @@ from sklearn.metrics import (
     f1_score, roc_auc_score
 )
 from xgboost import XGBClassifier
+from pathlib import Path
 
 # === Fix import path for local modules ===
 # ESSENTIAL: Allows imports from src/ directory structure
@@ -37,7 +38,7 @@ def main(args):
     # === MLflow Setup - ESSENTIAL for experiment tracking ===
     # Configure MLflow to use local file-based tracking (not a tracking server)
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    mlruns_path = args.mlflow_uri or f"file://{project_root}/mlruns"  # Local file-based tracking
+    mlruns_path = args.mlflow_uri or Path(project_root, "mlruns").resolve().as_uri()
     mlflow.set_tracking_uri(mlruns_path)
     mlflow.set_experiment(args.experiment)  # Creates experiment if doesn't exist
 
