@@ -1,3 +1,9 @@
+## Project Links
+
+Live Demo: https://telco-customer-churn-ml-qzjr.onrender.com/ui
+
+API Docs: https://telco-customer-churn-ml-qzjr.onrender.com/docs
+
 ## Telco Churn – End-to-End ML Project
 ### Purpose
 
